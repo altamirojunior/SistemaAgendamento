@@ -1,0 +1,4 @@
+# Copie este arquivo com o nome db.properties e coloque o usuario e a senha do seu MySQL.
+# O db.properties fica fora do Git (.gitignore), para a senha nao ir para o GitHub.
+usuario=root
+senha=
