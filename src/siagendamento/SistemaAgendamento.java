@@ -19,13 +19,13 @@ import siagendamento.modelo.Subservico;
  */
 public class SistemaAgendamento {
 
-    static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    static ArrayList<Servico> servicos = new ArrayList<>();
-    static ArrayList<Subservico> subservicos = new ArrayList<>();
-    static ArrayList<Cidadao> cidadaos = new ArrayList<>();
-    static ArrayList<Agendamento> agendamentos = new ArrayList<>();
+    private static ArrayList<Servico> servicos = new ArrayList<>();
+    private static ArrayList<Subservico> subservicos = new ArrayList<>();
+    private static ArrayList<Cidadao> cidadaos = new ArrayList<>();
+    private static ArrayList<Agendamento> agendamentos = new ArrayList<>();
 
     public static void main(String[] args) {
         carregarDadosIniciais();
@@ -44,7 +44,7 @@ public class SistemaAgendamento {
     /**
      * Protótipo do fluxo de agendamento: serviço, subserviço, cidadão, data/hora e senha.
      */
-    static void fazerAgendamento(Scanner teclado) {
+    private static void fazerAgendamento(Scanner teclado) {
         // RF002: o usuário escolhe o serviço e só vê os subserviços dele
         System.out.println("\nServiços disponíveis:");
         for (int i = 0; i < servicos.size(); i++) {
@@ -104,7 +104,7 @@ public class SistemaAgendamento {
      * Procura o cidadão pelo CPF. Se não existir, cadastra pedindo nome e nascimento.
      * Retorna null se for menor de idade sem responsável maior de idade.
      */
-    static Cidadao identificarCidadao(Scanner teclado) {
+    private static Cidadao identificarCidadao(Scanner teclado) {
         String cpf = lerCpf(teclado, "CPF do cidadão (11 números): ");
         Cidadao cidadao = buscarPorCpf(cpf);
         if (cidadao != null) {
@@ -136,7 +136,7 @@ public class SistemaAgendamento {
         return cidadao;
     }
 
-    static Cidadao buscarPorCpf(String cpf) {
+    private static Cidadao buscarPorCpf(String cpf) {
         for (Cidadao c : cidadaos) {
             if (c.getCpf().equals(cpf)) {
                 return c;
@@ -145,7 +145,7 @@ public class SistemaAgendamento {
         return null;
     }
 
-    static boolean horarioOcupado(Subservico subservico, LocalDateTime dataHora) {
+    private static boolean horarioOcupado(Subservico subservico, LocalDateTime dataHora) {
         for (Agendamento a : agendamentos) {
             if (a.getSubservico().getIdSubservico() == subservico.getIdSubservico()
                     && a.getDataHora().equals(dataHora)
@@ -156,7 +156,7 @@ public class SistemaAgendamento {
         return false;
     }
 
-    static int contarAgendamentosDoServico(Servico servico) {
+    private static int contarAgendamentosDoServico(Servico servico) {
         int total = 0;
         for (Agendamento a : agendamentos) {
             if (a.getSubservico().getServico().getIdServico() == servico.getIdServico()) {
@@ -168,7 +168,7 @@ public class SistemaAgendamento {
 
     // ---------- leitura com validação ----------
 
-    static int lerInteiro(Scanner teclado, String mensagem, int minimo, int maximo) {
+    private static int lerInteiro(Scanner teclado, String mensagem, int minimo, int maximo) {
         while (true) {
             System.out.print(mensagem);
             try {
@@ -183,7 +183,7 @@ public class SistemaAgendamento {
         }
     }
 
-    static String lerCpf(Scanner teclado, String mensagem) {
+    private static String lerCpf(Scanner teclado, String mensagem) {
         while (true) {
             System.out.print(mensagem);
             String cpf = teclado.nextLine().trim().replace(".", "").replace("-", "");
@@ -194,7 +194,7 @@ public class SistemaAgendamento {
         }
     }
 
-    static LocalDate lerData(Scanner teclado, String mensagem) {
+    private static LocalDate lerData(Scanner teclado, String mensagem) {
         while (true) {
             System.out.print(mensagem);
             try {
@@ -209,7 +209,7 @@ public class SistemaAgendamento {
         }
     }
 
-    static LocalDateTime lerDataHora(Scanner teclado, String mensagem) {
+    private static LocalDateTime lerDataHora(Scanner teclado, String mensagem) {
         while (true) {
             System.out.print(mensagem);
             try {
@@ -227,7 +227,7 @@ public class SistemaAgendamento {
     /**
      * Mesmos registros do script do banco si_agendamento (PI anterior).
      */
-    static void carregarDadosIniciais() {
+    private static void carregarDadosIniciais() {
         Servico detran = new Servico(1, "Detran", "Serviços relacionados a trânsito e veículos");
         Servico identidade = new Servico(2, "Identidade", "Emissão de carteiras de identidade (RG)");
         Servico naf = new Servico(3, "NAF", "Núcleo de Assistência às Famílias");
