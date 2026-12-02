@@ -43,6 +43,18 @@ Requisitos não funcionais: integridade referencial no banco, agendamento gravad
 3. Abra a pasta do projeto no NetBeans e execute (a classe principal é `siagendamento.SistemaAgendamento`).
 4. Entre com um dos usuários de teste: `maria` / `maria123` (Atendente) ou `joao` / `joao123` (Gerente).
 
+## Etapas do Projeto Integrador
+
+Cada etapa está marcada com uma tag no repositório (veja em *Tags*):
+
+| Tag | Etapa | O que foi feito |
+|---|---|---|
+| `etapa1` | 1 | Documento de projeto revisado, diagrama de classes UML, classes do modelo e protótipo no `main()` |
+| `etapa2` | 2 | Projeto de UX/UI: wireframes, mockups, fluxo de navegação, paleta de cores e acessibilidade |
+| `etapa3` | 3 | Telas Swing com navegação e dados simulados |
+| `etapa4` | 4 | Banco MySQL, conexão JDBC e DAOs definitivos |
+| — | 5 | Repositório no GitHub e este README |
+
 ## Estrutura do projeto
 
 ```
